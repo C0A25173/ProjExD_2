@@ -108,7 +108,11 @@ def calc_orientation(org: pg.Rect, dst: pg.Rect,
     return dx * scale, dy * scale
 
 
-def main():
+def main() -> None:
+    """
+    ゲームのメイン処理
+    初期化を行い，ゲームループを実行する
+    """
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     bg_img = pg.image.load("fig/pg_bg.jpg")
