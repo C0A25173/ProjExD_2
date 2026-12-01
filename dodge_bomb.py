@@ -1,3 +1,4 @@
+import math
 import os
 import random
 import sys
@@ -89,6 +90,22 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     }
 
 
+def calc_orientation(org: pg.Rect, dst: pg.Rect,
+                     current_xy: tuple[float, float]) -> tuple[float, float]:
+    """
+    orgからdstへ向かう，ノルム√50の方向ベクトルを求める
+    引数：爆弾Rect，こうかとんRect，現在の移動方向
+    戻り値：移動方向ベクトル（距離300未満なら慣性として現在の方向）
+    """
+    dx = dst.centerx - org.centerx
+    dy = dst.centery - org.centery
+    norm = math.sqrt(dx ** 2 + dy ** 2)
+    if norm < 300:  # 近すぎる場合は慣性で移動
+        return current_xy
+    scale = math.sqrt(50) / norm
+    return dx * scale, dy * scale
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -135,6 +152,7 @@ def main():
         bb_rct.center = center
         bb_rct.clamp_ip(screen.get_rect())  # 拡大で画面外にはみ出さないようにする
 
+        vx, vy = calc_orientation(bb_rct, kk_rct, (vx, vy))  # こうかとんに向かう
         avx, avy = vx * bb_accs[stage], vy * bb_accs[stage]
         bb_rct.move_ip(avx, avy)
         yoko, tate = check_bound(bb_rct)
