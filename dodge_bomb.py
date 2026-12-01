@@ -8,11 +8,13 @@ import pygame as pg
 
 
 WIDTH, HEIGHT = 1100, 650
+KK_SCALE = 0.9  # こうかとん画像の拡大率
+MV = 5  # こうかとんの1フレームあたりの移動量
 DELTA = {  # 押下キーと移動量の対応辞書
-    pg.K_UP: (0, -5),
-    pg.K_DOWN: (0, +5),
-    pg.K_LEFT: (-5, 0),
-    pg.K_RIGHT: (+5, 0),
+    pg.K_UP: (0, -MV),
+    pg.K_DOWN: (0, +MV),
+    pg.K_LEFT: (-MV, 0),
+    pg.K_RIGHT: (+MV, 0),
 }
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
@@ -78,15 +80,15 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     kk_left = pg.image.load("fig/3.png")  # 元画像は左向き
     kk_right = pg.transform.flip(kk_left, True, False)  # 右向き
     return {
-        (0, 0): pg.transform.rotozoom(kk_left, 0, 0.9),  # キー押下なし
-        (+5, 0): pg.transform.rotozoom(kk_right, 0, 0.9),  # 右
-        (+5, -5): pg.transform.rotozoom(kk_right, 45, 0.9),  # 右上
-        (0, -5): pg.transform.rotozoom(kk_right, 90, 0.9),  # 上
-        (-5, -5): pg.transform.rotozoom(kk_left, -45, 0.9),  # 左上
-        (-5, 0): pg.transform.rotozoom(kk_left, 0, 0.9),  # 左
-        (-5, +5): pg.transform.rotozoom(kk_left, 45, 0.9),  # 左下
-        (0, +5): pg.transform.rotozoom(kk_right, -90, 0.9),  # 下
-        (+5, +5): pg.transform.rotozoom(kk_right, -45, 0.9),  # 右下
+        (0, 0): pg.transform.rotozoom(kk_left, 0, KK_SCALE),  # キー押下なし
+        (+MV, 0): pg.transform.rotozoom(kk_right, 0, KK_SCALE),  # 右
+        (+MV, -MV): pg.transform.rotozoom(kk_right, 45, KK_SCALE),  # 右上
+        (0, -MV): pg.transform.rotozoom(kk_right, 90, KK_SCALE),  # 上
+        (-MV, -MV): pg.transform.rotozoom(kk_left, -45, KK_SCALE),  # 左上
+        (-MV, 0): pg.transform.rotozoom(kk_left, 0, KK_SCALE),  # 左
+        (-MV, +MV): pg.transform.rotozoom(kk_left, 45, KK_SCALE),  # 左下
+        (0, +MV): pg.transform.rotozoom(kk_right, -90, KK_SCALE),  # 下
+        (+MV, +MV): pg.transform.rotozoom(kk_right, -45, KK_SCALE),  # 右下
     }
 
 
